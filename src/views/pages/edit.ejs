@@ -1,0 +1,20 @@
+<h1>Edytowanie opinii</h1>
+
+<%- include('../partials/header') %>
+<form action="/edit/<%= opinion._id %>" METHOD="POST">
+    <label for="author">Autor: </label>
+    <input type="text" name="author" id="author" value="<%= opinion.author %>" class="width" required><br><br>
+    <label for="hotel">Wybierz hotel:</label>
+    <select name="hotel" id="hotel" class="width">
+        <option value="Aurora Sky – Warszawa" <%= opinion.hotel === 'Aurora Sky – Warszawa' ? 'selected' : '' %>>Aurora Sky – Warszawa</option>
+        <option value="Aurora Bay – Gdańsk" <%= opinion.hotel === 'Aurora Bay – Gdańsk' ? 'selected' : '' %>>Aurora Bay – Gdańsk</option>
+        <option value="Aurora Forest – Zakopane" <%= opinion.hotel === 'Aurora Forest – Zakopane' ? 'selected' : '' %>>Aurora Forest – Zakopane</option>
+    </select><br><br>
+    <label for="rate">Ocena:</label>
+    <input type="number" name="rate" id="rate" min="0" max="5" step="1" value="<%= opinion.rate %>" class="width" required><br><br>
+    <label for="content">Opis:</label>
+    <textarea name="content" id="content" class="width" required><%= opinion.content %></textarea><br><br>
+    <button type="submit">Zapisz zmiany</button>
+</form>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,67 @@
+<h1>Opinie</h1>
+
+<%- include('../partials/header') %>
+<form method="GET" action="/opinions">
+
+    <p>Hotele:</p>
+
+    <% hotels.forEach(hotel => { %>
+
+            <input type="checkbox"
+                   name="hotel"
+                   value="<%= hotel %>"
+                   <%= selectedHotels.length === 0 || selectedHotels.includes(hotel) ? 'checked' : '' %>>
+
+            <%= hotel %><br>
+
+    <% }) %>
+
+    <br>
+
+    <select name="sort">
+        <option value="date" <%= currentSort === 'date' ? 'selected' : '' %>>
+            Data
+        </option>
+        <option value="rate" <%= currentSort === 'rate' ? 'selected' : '' %>>
+            Ocena
+        </option>
+        <option value="author" <%= currentSort === 'author' ? 'selected' : '' %>>
+            Autor
+        </option>
+        <option value="hotel" <%= currentSort === 'hotel' ? 'selected' : '' %>>
+            Hotel
+        </option>
+    </select>
+
+    <select name="order">
+        <option value="desc" <%= currentOrder === -1 ? 'selected' : '' %>>
+            Malejąco
+        </option>
+        <option value="asc" <%= currentOrder === 1 ? 'selected' : '' %>>
+            Rosnąco
+        </option>
+    </select>
+
+    <br><br>
+    <button type="submit">Filtruj</button>
+
+</form>
+<br>
+
+
+<ul>
+    <% opinions.forEach(opinion => { %>
+    <li class="card">
+        Autor: <strong><%= opinion.author %></strong> <br>
+        Hotel: <strong><%= opinion.hotel %></strong> <br>
+        Ocena: <strong><%= opinion.rate %></strong> <br>
+        Opis: <strong><%= opinion.content %></strong> <br>
+        Data: <em><%= opinion.date %></em>
+        <% if (opinion.edited == 1) { %>
+            <span>(edytowane)</span>
+        <% } %><br>
+        <a href="/preview/<%= opinion._id %>">Zobacz</a>
+    </li>
+    <% }) %>
+</ul>
+<%- include('../partials/footer') %>

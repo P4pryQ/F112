@@ -1,0 +1,21 @@
+<h1>Podgląd</h1>
+
+<%- include('../partials/header') %>
+
+Autor: <strong><%= opinion.author %></strong> <br>
+        Hotel: <strong><%= opinion.hotel %></strong> <br>
+        Ocena: <strong><%= opinion.rate %></strong> <br>
+        Opis: <strong><%= opinion.content %></strong> <br>
+        Data: <em><%= opinion.date %></em>
+        <% if (opinion.edited == 1) { %>
+            <span>(edytowane)</span>
+        <% } %><br>
+<form action="/delete/<%= opinion._id%>" method="POST" style="display:inline;">
+            <button type="submit">Usuń</button>
+        </form>
+        <a href="/edit/<%= opinion._id %>">Edytuj</a>
+
+<%- include('../partials/footer') %>
+
+</body>
+</html>

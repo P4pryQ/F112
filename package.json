@@ -1,0 +1,21 @@
+{
+  "name": "hotels-opinions",
+  "version": "1.0.0",
+  "description": "Aplikacja do zarządzania opiniami o hotelach",
+  "author": "Patryk",
+  "license": "MIT",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "luxon": "^3.7.2",
+    "mongodb": "^7.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}

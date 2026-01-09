@@ -1,0 +1,24 @@
+<h1>Dodawanie opinii</h1>
+
+<%- include('../partials/header') %>
+<form action="/add" method="POST">
+    <label for="author">Autor: </label>
+    <input type="text" name="author" id="author" class="width" required><br><br>
+    <label for="hotel">Wybierz hotel:</label>
+    <select name="hotel" id="hotel" class="width" required>
+        <option value="" disabled selected>Wybierz hotel</option>
+        <option value="Aurora Sky – Warszawa">Aurora Sky – Warszawa</option>
+        <option value="Aurora Bay – Gdańsk">Aurora Bay – Gdańsk</option>
+        <option value="Aurora Forest – Zakopane">Aurora Forest – Zakopane</option>
+    </select><br><br>
+    <label for="rate">Ocena:</label>
+    <input type="number" name="rate" id="rate" min="0" max="5" step="1" class="width" required><br><br>
+    <label for="content">Opis:</label><br>
+    <textarea name="content" id="content" class="width" required></textarea><br>
+    <button type="submit">Wyślij</button>
+</form>
+
+<%- include('../partials/footer') %>
+
+</body>
+</html>

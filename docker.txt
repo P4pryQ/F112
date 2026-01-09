@@ -1,0 +1,2 @@
+1. Pobierz dockera z strony: https://www.docker.com/get-started/
+2. Uruchom kontener MongoDB w terminalu katalogu projektu - docker run -d -p 27017:27017 --name mongo mongo:7
